@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# ADPot 
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> **Defensive Active Directory hardening & deception dashboard**
 
-## Available Scripts
+ADPot is a customizable Active Directory honeypot platform that uses deception to detect attackers early. Deploy decoys, traps, and honeytokens through a simple web interface integrated with SIEM.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Central control plane** — toggle multiple AD hardening and deception controls from one place
+- **User-scoped configuration** — some controls apply per-AD-user
+- **Honeytoken deployment** — generate and deploy honeytokens with a target email/address
+- **SIEM integration** — one-click link to open your SIEM dashboard
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+##  UI Tabs
 
-### `npm test`
+| Tab | Scope | Description |
+|---|---|---|
+| **Attacks** | Global + Per-user | Simulate attack techniques  |
+| **Decoys** | Global + Per-user | Apply behavioral restrictions |
+| **CVE** | Global | Control exposure to known vulnerability mitigations |
+| **Enumeration** | Global | Restrict enumeration methods |
+| **Old Protocols** | Global | Activate legacy protocol misconfigurations |
+| **Honeytokens** | Global | Deploy fake resources that trigger an alert if accessed |
+| **SIEM** | — | Opens your SIEM dashboard URL in a new tab |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+##  Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Requirement | Purpose |
+|---|---|
+| Node.js + npm | React frontend |
+| Python 3 | Flask API (runs on Linux or Windows) |
+| Go | Honeytoken compilation |
+| Windows host (WinRM enabled) | Target machine for AD configuration |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Installation & Setup
 
-### `npm run eject`
+### Step 1 — Copy `ps_attacks.ps1` to the Windows host
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The script `ps_attacks.ps1` (included in this repo) must be transferred to the Windows/AD machine that will connect over WinRM.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Step 2 — Configure `connection.json`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Open **`server/config/connection.json`** and fill in every field marked below:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```json
+{
+  "scheme": "http",
+  "host": "YOUR_WINRM_HOST",
+  "port": 5985,
+  "path": "wsman",
+  "ps_attacks_path": "ps_attacks.ps1_PATH",
+  "username": "YOUR_USERNAME",
+  "password": "YOUR_PASSWORD",
+  "transport": "ntlm",
+  "siem_url": "http://YOUR_SIEM_HOST:8000"
+}
+```
 
-## Learn More
+### Step 3 — Start the Flask API (backend)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+cd server
+python3 -m venv .venv
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python3 app.py
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The API will be available at `http://localhost:5000`.
 
-### Code Splitting
+### Step 4 — Start the React UI (frontend)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+In a separate terminal from the repo root:
 
-### Analyzing the Bundle Size
+```bash
+npm install
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The dashboard will open at `http://localhost:3000` and will call the API on port `5000`.
 
-### Making a Progressive Web App
+### Step 5 — Build honeytokens (optional)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Honeytoken functionality requires Go. Compile `canary.go` before using the Honeytokens tab:
 
-### Advanced Configuration
+```bash
+cd server
+go build canary.go
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Live Demo
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+https://stellar-lolly-81fb77.netlify.app/

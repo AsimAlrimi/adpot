@@ -1,0 +1,39 @@
+{
+  "decoys": {
+    "NTLM Authentication Restrict": {
+      "command": "Set-NTLMAuthRestrict -Value {value}",
+      "status_check": "Get-NTLMAuthRestrict",
+      "type": "decoy"
+    },
+    "Account Lockout": {
+      "command": "Set-AccountLockout -Value {value}",
+      "status_check": "Get-AccountLockout",
+      "type": "decoy"
+    },
+    "Protected Users Group": {
+      "command": "Set-ProtectedUsersGroup -Value {value} -User {users}",
+      "status_check": "Get-ProtectedUsersGroup -User {users}",
+      "type": "user_decoy"
+    },
+    "Remote Management Users Group": {
+      "command": "Set-RemoteManagementUsersGroup -Value {value} -User {users}",
+      "status_check": "Get-RemoteManagementUsersGroup -User {users}",
+      "type": "user_decoy"
+    },
+    "Remote Desktop Users Group": {
+      "command": "Set-RemoteDesktopUsersGroup -Value {value} -User {users}",
+      "status_check": "Get-RemoteDesktopUsersGroup -User {users}",
+      "type": "user_decoy"
+    },
+    "Powershell Restriction": {
+      "command": "Set-RestrictPowershell -Value {value} -User {users}",
+      "status_check": "Get-RestrictPowershell -User {users}",
+      "type": "user_decoy"
+    },
+    "Cmd Restriction": {
+      "command": "Set-RestrictCmd -Value {value} -User {users}",
+      "status_check": "Get-RestrictCmd -User {users}",
+      "type": "user_decoy"
+    }
+  }
+} 

@@ -1,0 +1,19 @@
+{
+  "honeytokens": {
+    "Winrm Honeytoken Account": {
+      "command": "Set-WinrmHoneyToken -Value {value} -User {user}",
+      "status_check": "Get-WinrmHoneyToken",
+      "memo": "The Winrm user has been compromised"
+    },
+    "RDP Honeytoken Account": {
+      "command": "Set-RdpHoneyToken -Value {value} -User {user}",
+      "status_check": "Get-RdpHoneyToken",
+      "memo": "The RDP user has been compromised"
+    },
+    "Enumeration Honeytoken Account": {
+      "command": "Set-EnumHoneyToken -Value {value} -User {user}",
+      "status_check": "Get-EnumHoneyToken",
+      "memo": "The Enumeration user has been compromised"
+    }
+  }
+} 

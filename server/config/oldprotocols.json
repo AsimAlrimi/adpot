@@ -1,0 +1,24 @@
+{
+    "old_protocols": {
+      "SMBv1 Protocol": {
+        "command": "Set-SMBv1Protocol -Value {value}",
+        "status_check": "Get-SMBv1Protocol",
+        "type": "old_protocols"
+      },
+      "SMBv2 Protocol": {
+        "command": "Set-SMBv2Protocol -Value {value}",
+        "status_check": "Get-SMBv2Protocol",
+        "type": "old_protocols"
+      },
+      "NTLMv1 Protocol": {
+        "command": "Set-NTLMv1Protocol -Value {value}",
+        "status_check": "Get-NTLMv1Protocol",
+        "type": "old_protocols"
+      },
+      "RC4 Protocol": {
+        "command": "Set-Rc4Protocol -Value {value}",
+        "status_check": "Get-Rc4Protocol",
+        "type": "old_protocols"
+      }
+    }
+}

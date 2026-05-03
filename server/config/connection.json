@@ -1,0 +1,11 @@
+{
+  "scheme": "http",
+  "host": "REPLACE_WITH_WINRM_HOST",
+  "port": 5985,
+  "path": "wsman",
+  "ps_attacks_path": "REPLACE_WITH_USERNAME_FOR_PS_ATTACKS_PATH",
+  "username": "REPLACE_WITH_USERNAME",
+  "password": "REPLACE_WITH_PASSWORD",
+  "transport": "ntlm",
+  "siem_url": "http://REPLACE_WITH_SIEM_HOST:8000"
+}

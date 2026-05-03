@@ -1,0 +1,14 @@
+{
+    "enums": {
+      "SMB Null Session": {
+        "command": "Set-SmbNullSession -Value {value}",
+        "status_check": "Get-SmbNullSession",
+        "type": "enums"
+      },
+      "LDAP Null Session": {
+        "command": "Set-LdapNullSession -Value {value}",
+        "status_check": "Get-LdapNullSession",
+        "type": "enums"
+      }
+    }
+  } 

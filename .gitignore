@@ -21,3 +21,12 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+server/.venv/
+server/venv/
+venv/

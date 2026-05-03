@@ -1,0 +1,14 @@
+{
+    "cves": {
+      "Print Nightmare (CVE-2021-34527)": {
+        "command": "Set-PrintNightmare -Value {value}",
+        "status_check": "Get-PrintNightmare",
+        "type": "cve"
+      },
+      "ZeroLogon (CVE-2021-42278)": {
+        "command": "Set-ZeroLogon -Value {value}",
+        "status_check": "Get-ZeroLogon",
+        "type": "cve"
+      }
+    }
+  } 

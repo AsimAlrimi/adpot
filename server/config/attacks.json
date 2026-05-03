@@ -1,0 +1,44 @@
+{
+  "attacks": {
+    "SMB Relay": {
+      "command": "Set-SmbRelay -Value {value}",
+      "status_check": "Get-SmbRelay",
+      "type": "network"
+    },
+    "LDAP Relay": {
+      "command": "Set-LdapRelay -Value {value}",
+      "status_check": "Get-LdapRelay",
+      "type": "network"
+    },
+    "LLMNR Poisoning": {
+      "command": "Set-LlmnrPoisoning -Value {value}",
+      "status_check": "Get-LlmnrPoisoning",
+      "type": "network"
+    },
+    "NBT-NS Poisoning": {
+      "command": "Set-NBTNSPoisoning -Value {value}",
+      "status_check": "Get-NBTNSPoisoning",
+      "type": "network"
+    },
+    "Dcsync": {
+      "command": "Set-DcsyncAttack -Value {value} -User {users}",
+      "status_check": "Get-DcsyncAttack -User {users}",
+      "type": "user"
+    },
+    "ASREProast": {
+      "command": "Set-ASREProast -Value {value} -User {users}",
+      "status_check": "Get-ASREProast -User {users}",
+      "type": "user"
+    },
+    "Kerberoasting": {
+      "command": "Set-KerberoastingAttack -Value {value} -User {users}",
+      "status_check": "Get-KerberoastingAttack -User {users}",
+      "type": "user"
+    },
+    "ReadGMSAPassword": {
+      "command": "Set-gMSAUsersGroup -Value {value} -User {users}",
+      "status_check": "Get-gMSAUsersGroup -User {users}",
+      "type": "user"
+    }
+  }
+} 
